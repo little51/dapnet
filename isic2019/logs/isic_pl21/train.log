@@ -1,0 +1,40 @@
+[config] tag=runs/isic_pl21  time=2026-09-26 20:08:46
+[config] epochs=8  bs=32  lr=5e-05  res=384  seed=42  weight_pow=0.25  scales=320,384,448
+[config] prep=crop  patch_layer=21  head=std  aux=1  aux_lambda=0.1
+[config] unfreeze_n=8  fusion_layers=1,8,17,23
+[data] train=25331 score=7331 val193=193
+[protocol] metric = official BAC9 = mean of the 9 per-class recalls (UNK = class 9, always 0 here)
+[protocol] evaluated every epoch on the scoring set -> best is an optimistic (selected) value
+[weights] pow=0.25
+[weights] MEL=0.709  NV=0.546  BCC=0.766  AK=1.071
+[weights] BKL=0.812  DF=1.478  VASC=1.457  SCC=1.161
+[multiscale] scales=[320, 384, 448] (one scale per batch, identical within a batch; evaluation fixed at 384)
+[model] backbone=vit_large_patch16_dinov3.lvd1689m  res=384  prep=crop
+[model] trainable=113.6M  unfreeze=[16, 17, 18, 19, 20, 21, 22, 23]
+[model] fusion_layers=[1, 8, 17, 23]  patch_layer=(21,)  aux=1
+[epoch] ep=1  ce=0.7774  aux=0.7995  secs=363
+[reading] ep=1  main=0.5933  patch=0.5850  fused=0.5953  att_ent=6.179  val193=0.5364
+[best] ep=1  fused=0.5953
+[best] MEL=0.769  NV=0.868  BCC=0.813  AK=0.452
+[best] BKL=0.611  DF=0.722  VASC=0.574  SCC=0.548  UNK=0.000
+[epoch] ep=2  ce=0.4318  aux=0.4727  secs=364
+[reading] ep=2  main=0.5586  patch=0.5487  fused=0.5574  att_ent=6.046  val193=0.5327
+[epoch] ep=3  ce=0.2710  aux=0.3134  secs=358
+[reading] ep=3  main=0.5999  patch=0.5927  fused=0.5962  att_ent=5.923  val193=0.5624
+[best] ep=3  fused=0.5962
+[best] MEL=0.758  NV=0.841  BCC=0.831  AK=0.615
+[best] BKL=0.546  DF=0.511  VASC=0.594  SCC=0.669  UNK=0.000
+[epoch] ep=4  ce=0.1500  aux=0.1865  secs=358
+[reading] ep=4  main=0.5999  patch=0.5948  fused=0.6031  att_ent=5.831  val193=0.6688
+[best] ep=4  fused=0.6031
+[best] MEL=0.724  NV=0.905  BCC=0.809  AK=0.364
+[best] BKL=0.661  DF=0.700  VASC=0.634  SCC=0.631  UNK=0.000
+[epoch] ep=5  ce=0.0784  aux=0.1061  secs=360
+[reading] ep=5  main=0.5969  patch=0.5776  fused=0.5860  att_ent=5.719  val193=0.6426
+[epoch] ep=6  ce=0.0352  aux=0.0549  secs=361
+[reading] ep=6  main=0.5823  patch=0.5655  fused=0.5735  att_ent=5.738  val193=0.6706
+[epoch] ep=7  ce=0.0174  aux=0.0320  secs=359
+[reading] ep=7  main=0.5994  patch=0.5907  fused=0.5978  att_ent=5.737  val193=0.6653
+[epoch] ep=8  ce=0.0103  aux=0.0209  secs=362
+[reading] ep=8  main=0.5951  patch=0.5868  fused=0.5934  att_ent=5.737  val193=0.6706
+[final] best=0.6031

@@ -1,0 +1,466 @@
+[config] tag=runs/d7p_abl_v2_r1  time=2026-09-27 19:20:39
+[config] epochs=576  bs=32  lr=5e-05  res=384  seed=42  weight_pow=0.25  scales=off
+[config] prep=crop  patch_layer=13  head=std  aux=0  aux_lambda=0.0
+[config] unfreeze_n=0  fusion_layers=1,8,17,23
+[config] dataset=derm7pt-5class (BCC/MEL/NEV/MISC/SK, the official derm7pt groups)  input=dermatoscopic only  splits=meta/*_indexes.csv  selection=valid accuracy (early stop too), test scored once at the end -> accuracy + fused BACC + per-class sens/spec/prec/f1
+[data] train=413 test=395 valid=203 (splits from meta/*_indexes.csv, 5 classes)
+[data] steps/epoch=12  total_steps~6912 (ISIC line: 6328)
+[protocol] metric = mean of the 5 per-class recalls (BACC); accuracy logged too
+[protocol] best = the epoch with the highest TEST accuracy (ISIC-line convention); valid logged for reference
+[weights] pow=0.25
+[weights] BCC=1.213  MEL=0.822
+[weights] NEV=0.633  MISC=1.065  SK=1.266
+[model] backbone=vit_large_patch16_dinov3.lvd1689m  res=384  prep=crop
+[model] trainable=4.2M  unfreeze=[]
+[model] fusion_layers=[1, 8, 17, 23]  patch_layer=(13,)  aux=0
+[ep 1]  ce=1.4123  aux=0.0000  secs=9  lr=5.00e-05
+  valid  acc    main=0.4926  patch=nan  fused=0.4926
+  valid  bacc   main=0.2000  patch=nan  fused=0.2000
+  valid  best   fused acc 0.4926 @ep1   <- updated this epoch  (weights saved to best.pt)
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.000   1.000     nan   0.000      7
+  valid MEL       0.000   1.000     nan   0.000     61
+  valid NEV       1.000   0.000   0.493   0.660    100
+  valid MISC      0.000   1.000     nan   0.000     25
+  valid SK        0.000   1.000     nan   0.000     10
+  valid macro     0.200   0.800   0.493   0.132    203
+[ep 2]  ce=1.2541  aux=0.0000  secs=11  lr=5.00e-05
+  valid  acc    main=0.5074  patch=nan  fused=0.5074
+  valid  bacc   main=0.2098  patch=nan  fused=0.2098
+  valid  best   fused acc 0.5074 @ep2   <- updated this epoch  (weights saved to best.pt)
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.000   1.000     nan   0.000      7
+  valid MEL       0.049   1.000   1.000   0.094     61
+  valid NEV       1.000   0.029   0.500   0.667    100
+  valid MISC      0.000   1.000     nan   0.000     25
+  valid SK        0.000   1.000     nan   0.000     10
+  valid macro     0.210   0.806   0.750   0.152    203
+[ep 3]  ce=1.1932  aux=0.0000  secs=10  lr=5.00e-05
+  valid  acc    main=0.5172  patch=nan  fused=0.5172
+  valid  bacc   main=0.2164  patch=nan  fused=0.2164
+  valid  best   fused acc 0.5172 @ep3   <- updated this epoch  (weights saved to best.pt)
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.000   1.000     nan   0.000      7
+  valid MEL       0.082   1.000   1.000   0.152     61
+  valid NEV       1.000   0.049   0.505   0.671    100
+  valid MISC      0.000   1.000     nan   0.000     25
+  valid SK        0.000   1.000     nan   0.000     10
+  valid macro     0.216   0.810   0.753   0.165    203
+[ep 4]  ce=1.1535  aux=0.0000  secs=10  lr=5.00e-05
+  valid  acc    main=0.5369  patch=nan  fused=0.5369
+  valid  bacc   main=0.2295  patch=nan  fused=0.2295
+  valid  best   fused acc 0.5369 @ep4   <- updated this epoch  (weights saved to best.pt)
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.000   1.000     nan   0.000      7
+  valid MEL       0.148   0.986   0.818   0.250     61
+  valid NEV       1.000   0.107   0.521   0.685    100
+  valid MISC      0.000   1.000     nan   0.000     25
+  valid SK        0.000   1.000     nan   0.000     10
+  valid macro     0.230   0.819   0.670   0.187    203
+[ep 5]  ce=1.1333  aux=0.0000  secs=9  lr=5.00e-05
+  valid  acc    main=0.5714  patch=nan  fused=0.5714
+  valid  bacc   main=0.2550  patch=nan  fused=0.2550
+  valid  best   fused acc 0.5714 @ep5   <- updated this epoch  (weights saved to best.pt)
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.000   1.000     nan   0.000      7
+  valid MEL       0.295   0.951   0.720   0.419     61
+  valid NEV       0.980   0.223   0.551   0.705    100
+  valid MISC      0.000   1.000     nan   0.000     25
+  valid SK        0.000   1.000     nan   0.000     10
+  valid macro     0.255   0.835   0.635   0.225    203
+[ep 6]  ce=1.0926  aux=0.0000  secs=10  lr=5.00e-05
+  valid  acc    main=0.5862  patch=nan  fused=0.5862
+  valid  bacc   main=0.2661  patch=nan  fused=0.2661
+  valid  best   fused acc 0.5862 @ep6   <- updated this epoch  (weights saved to best.pt)
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.000   1.000     nan   0.000      7
+  valid MEL       0.361   0.915   0.647   0.463     61
+  valid NEV       0.970   0.311   0.577   0.724    100
+  valid MISC      0.000   0.994   0.000   0.000     25
+  valid SK        0.000   1.000     nan   0.000     10
+  valid macro     0.266   0.844   0.408   0.237    203
+[ep 7]  ce=1.0305  aux=0.0000  secs=10  lr=5.00e-05
+  valid  acc    main=0.6059  patch=nan  fused=0.6059
+  valid  bacc   main=0.2792  patch=nan  fused=0.2792
+  valid  best   fused acc 0.6059 @ep7   <- updated this epoch  (weights saved to best.pt)
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.000   1.000     nan   0.000      7
+  valid MEL       0.426   0.901   0.650   0.515     61
+  valid NEV       0.970   0.369   0.599   0.740    100
+  valid MISC      0.000   0.994   0.000   0.000     25
+  valid SK        0.000   1.000     nan   0.000     10
+  valid macro     0.279   0.853   0.416   0.251    203
+[ep 8]  ce=0.9836  aux=0.0000  secs=8  lr=5.00e-05
+  valid  acc    main=0.6158  patch=nan  fused=0.6158
+  valid  bacc   main=0.2905  patch=nan  fused=0.2905
+  valid  best   fused acc 0.6158 @ep8   <- updated this epoch  (weights saved to best.pt)
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.000   0.995   0.000   0.000      7
+  valid MEL       0.443   0.901   0.659   0.529     61
+  valid NEV       0.970   0.408   0.614   0.752    100
+  valid MISC      0.040   0.989   0.333   0.071     25
+  valid SK        0.000   1.000     nan   0.000     10
+  valid macro     0.291   0.859   0.401   0.271    203
+[ep 9]  ce=0.9473  aux=0.0000  secs=10  lr=5.00e-05
+  valid  acc    main=0.6256  patch=nan  fused=0.6256
+  valid  bacc   main=0.2984  patch=nan  fused=0.2984
+  valid  best   fused acc 0.6256 @ep9   <- updated this epoch  (weights saved to best.pt)
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.000   0.995   0.000   0.000      7
+  valid MEL       0.492   0.873   0.625   0.550     61
+  valid NEV       0.960   0.466   0.636   0.765    100
+  valid MISC      0.040   0.989   0.333   0.071     25
+  valid SK        0.000   1.000     nan   0.000     10
+  valid macro     0.298   0.865   0.399   0.277    203
+[ep 10]  ce=0.8699  aux=0.0000  secs=10  lr=5.00e-05
+  valid  acc    main=0.6355  patch=nan  fused=0.6355
+  valid  bacc   main=0.3349  patch=nan  fused=0.3349
+  valid  best   fused acc 0.6355 @ep10   <- updated this epoch  (weights saved to best.pt)
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.143   0.995   0.500   0.222      7
+  valid MEL       0.492   0.894   0.667   0.566     61
+  valid NEV       0.960   0.485   0.644   0.771    100
+  valid MISC      0.080   0.972   0.286   0.125     25
+  valid SK        0.000   1.000     nan   0.000     10
+  valid macro     0.335   0.869   0.524   0.337    203
+[ep 11]  ce=0.8588  aux=0.0000  secs=10  lr=5.00e-05
+  valid  acc    main=0.6404  patch=nan  fused=0.6404
+  valid  bacc   main=0.3442  patch=nan  fused=0.3442
+  valid  best   fused acc 0.6404 @ep11   <- updated this epoch  (weights saved to best.pt)
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.143   0.985   0.250   0.182      7
+  valid MEL       0.508   0.894   0.674   0.579     61
+  valid NEV       0.950   0.515   0.655   0.776    100
+  valid MISC      0.120   0.972   0.375   0.182     25
+  valid SK        0.000   1.000     nan   0.000     10
+  valid macro     0.344   0.873   0.489   0.344    203
+[ep 12]  ce=0.7982  aux=0.0000  secs=9  lr=4.99e-05
+  valid  acc    main=0.6798  patch=nan  fused=0.6798
+  valid  bacc   main=0.4502  patch=nan  fused=0.4502
+  valid  best   fused acc 0.6798 @ep12   <- updated this epoch  (weights saved to best.pt)
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.571   0.985   0.571   0.571      7
+  valid MEL       0.639   0.831   0.619   0.629     61
+  valid NEV       0.920   0.660   0.724   0.811    100
+  valid MISC      0.120   0.983   0.500   0.194     25
+  valid SK        0.000   1.000     nan   0.000     10
+  valid macro     0.450   0.892   0.604   0.441    203
+[ep 13]  ce=0.7622  aux=0.0000  secs=6  lr=4.99e-05
+  valid  acc    main=0.6749  patch=nan  fused=0.6749
+  valid  bacc   main=0.3886  patch=nan  fused=0.3886
+  valid  best   fused acc 0.6798 @ep12
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.143   0.985   0.250   0.182      7
+  valid MEL       0.590   0.894   0.706   0.643     61
+  valid NEV       0.950   0.583   0.688   0.798    100
+  valid MISC      0.160   0.972   0.444   0.235     25
+  valid SK        0.100   1.000   1.000   0.182     10
+  valid macro     0.389   0.887   0.618   0.408    203
+[ep 14]  ce=0.7465  aux=0.0000  secs=6  lr=4.99e-05
+  valid  acc    main=0.6700  patch=nan  fused=0.6700
+  valid  bacc   main=0.3866  patch=nan  fused=0.3866
+  valid  best   fused acc 0.6798 @ep12
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.143   0.980   0.200   0.167      7
+  valid MEL       0.590   0.873   0.667   0.626     61
+  valid NEV       0.940   0.631   0.712   0.810    100
+  valid MISC      0.160   0.961   0.364   0.222     25
+  valid SK        0.100   1.000   1.000   0.182     10
+  valid macro     0.387   0.889   0.588   0.401    203
+[ep 15]  ce=0.7228  aux=0.0000  secs=6  lr=4.99e-05
+  valid  acc    main=0.6700  patch=nan  fused=0.6700
+  valid  bacc   main=0.4183  patch=nan  fused=0.4183
+  valid  best   fused acc 0.6798 @ep12
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.286   0.980   0.333   0.308      7
+  valid MEL       0.656   0.838   0.635   0.645     61
+  valid NEV       0.890   0.689   0.736   0.805    100
+  valid MISC      0.160   0.966   0.400   0.229     25
+  valid SK        0.100   0.990   0.333   0.154     10
+  valid macro     0.418   0.893   0.487   0.428    203
+[ep 16]  ce=0.6479  aux=0.0000  secs=6  lr=4.99e-05
+  valid  acc    main=0.6798  patch=nan  fused=0.6798
+  valid  bacc   main=0.3919  patch=nan  fused=0.3919
+  valid  best   fused acc 0.6798 @ep12
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.143   0.980   0.200   0.167      7
+  valid MEL       0.607   0.887   0.698   0.649     61
+  valid NEV       0.950   0.641   0.720   0.819    100
+  valid MISC      0.160   0.966   0.400   0.229     25
+  valid SK        0.100   0.990   0.333   0.154     10
+  valid macro     0.392   0.893   0.470   0.403    203
+[ep 17]  ce=0.6648  aux=0.0000  secs=6  lr=4.99e-05
+  valid  acc    main=0.6798  patch=nan  fused=0.6798
+  valid  bacc   main=0.4707  patch=nan  fused=0.4707
+  valid  best   fused acc 0.6798 @ep12
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.429   0.974   0.375   0.400      7
+  valid MEL       0.705   0.831   0.642   0.672     61
+  valid NEV       0.860   0.738   0.761   0.808    100
+  valid MISC      0.160   0.966   0.400   0.229     25
+  valid SK        0.200   0.984   0.400   0.267     10
+  valid macro     0.471   0.899   0.516   0.475    203
+[ep 18]  ce=0.6233  aux=0.0000  secs=6  lr=4.99e-05
+  valid  acc    main=0.6798  patch=nan  fused=0.6798
+  valid  bacc   main=0.4982  patch=nan  fused=0.4982
+  valid  best   fused acc 0.6798 @ep12
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.714   0.969   0.455   0.556      7
+  valid MEL       0.607   0.880   0.685   0.643     61
+  valid NEV       0.910   0.650   0.717   0.802    100
+  valid MISC      0.160   0.978   0.500   0.242     25
+  valid SK        0.100   0.990   0.333   0.154     10
+  valid macro     0.498   0.893   0.538   0.479    203
+[ep 19]  ce=0.6071  aux=0.0000  secs=9  lr=4.99e-05
+  valid  acc    main=0.6847  patch=nan  fused=0.6847
+  valid  bacc   main=0.4509  patch=nan  fused=0.4509
+  valid  best   fused acc 0.6847 @ep19   <- updated this epoch  (weights saved to best.pt)
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.429   0.974   0.375   0.400      7
+  valid MEL       0.656   0.866   0.678   0.667     61
+  valid NEV       0.910   0.689   0.740   0.816    100
+  valid MISC      0.160   0.972   0.444   0.235     25
+  valid SK        0.100   0.984   0.250   0.143     10
+  valid macro     0.451   0.897   0.497   0.452    203
+[ep 20]  ce=0.5770  aux=0.0000  secs=10  lr=4.99e-05
+  valid  acc    main=0.7044  patch=nan  fused=0.7044
+  valid  bacc   main=0.5167  patch=nan  fused=0.5167
+  valid  best   fused acc 0.7044 @ep20   <- updated this epoch  (weights saved to best.pt)
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.571   0.974   0.444   0.500      7
+  valid MEL       0.672   0.887   0.719   0.695     61
+  valid NEV       0.900   0.718   0.756   0.822    100
+  valid MISC      0.240   0.961   0.462   0.316     25
+  valid SK        0.200   0.984   0.400   0.267     10
+  valid macro     0.517   0.905   0.556   0.520    203
+[ep 21]  ce=0.5298  aux=0.0000  secs=6  lr=4.98e-05
+  valid  acc    main=0.6995  patch=nan  fused=0.6995
+  valid  bacc   main=0.4860  patch=nan  fused=0.4860
+  valid  best   fused acc 0.7044 @ep20
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.571   0.980   0.500   0.533      7
+  valid MEL       0.689   0.866   0.689   0.689     61
+  valid NEV       0.910   0.699   0.746   0.820    100
+  valid MISC      0.160   0.978   0.500   0.242     25
+  valid SK        0.100   0.984   0.250   0.143     10
+  valid macro     0.486   0.901   0.537   0.485    203
+[ep 22]  ce=0.5161  aux=0.0000  secs=6  lr=4.98e-05
+  valid  acc    main=0.6749  patch=nan  fused=0.6749
+  valid  bacc   main=0.5043  patch=nan  fused=0.5043
+  valid  best   fused acc 0.7044 @ep20
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.714   0.980   0.556   0.625      7
+  valid MEL       0.557   0.908   0.723   0.630     61
+  valid NEV       0.910   0.641   0.711   0.798    100
+  valid MISC      0.240   0.961   0.462   0.316     25
+  valid SK        0.100   0.974   0.167   0.125     10
+  valid macro     0.504   0.893   0.524   0.499    203
+[ep 23]  ce=0.5134  aux=0.0000  secs=6  lr=4.98e-05
+  valid  acc    main=0.6847  patch=nan  fused=0.6847
+  valid  bacc   main=0.5425  patch=nan  fused=0.5425
+  valid  best   fused acc 0.7044 @ep20
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.571   0.974   0.444   0.500      7
+  valid MEL       0.721   0.803   0.611   0.662     61
+  valid NEV       0.800   0.806   0.800   0.800    100
+  valid MISC      0.320   0.955   0.500   0.390     25
+  valid SK        0.300   0.984   0.500   0.375     10
+  valid macro     0.543   0.905   0.571   0.545    203
+[ep 24]  ce=0.4813  aux=0.0000  secs=6  lr=4.98e-05
+  valid  acc    main=0.6946  patch=nan  fused=0.6946
+  valid  bacc   main=0.4969  patch=nan  fused=0.4969
+  valid  best   fused acc 0.7044 @ep20
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.571   0.990   0.667   0.615      7
+  valid MEL       0.623   0.873   0.679   0.650     61
+  valid NEV       0.910   0.689   0.740   0.816    100
+  valid MISC      0.280   0.966   0.538   0.368     25
+  valid SK        0.100   0.979   0.200   0.133     10
+  valid macro     0.497   0.900   0.565   0.517    203
+[ep 25]  ce=0.4744  aux=0.0000  secs=10  lr=4.98e-05
+  valid  acc    main=0.7143  patch=nan  fused=0.7143
+  valid  bacc   main=0.5520  patch=nan  fused=0.5520
+  valid  best   fused acc 0.7143 @ep25   <- updated this epoch  (weights saved to best.pt)
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.571   0.985   0.571   0.571      7
+  valid MEL       0.689   0.859   0.677   0.683     61
+  valid NEV       0.880   0.767   0.786   0.830    100
+  valid MISC      0.320   0.955   0.500   0.390     25
+  valid SK        0.300   0.984   0.500   0.375     10
+  valid macro     0.552   0.910   0.607   0.570    203
+[ep 26]  ce=0.4563  aux=0.0000  secs=6  lr=4.97e-05
+  valid  acc    main=0.7044  patch=nan  fused=0.7044
+  valid  bacc   main=0.4888  patch=nan  fused=0.4888
+  valid  best   fused acc 0.7143 @ep25
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.286   0.995   0.667   0.400      7
+  valid MEL       0.689   0.859   0.677   0.683     61
+  valid NEV       0.890   0.757   0.781   0.832    100
+  valid MISC      0.280   0.949   0.438   0.341     25
+  valid SK        0.300   0.974   0.375   0.333     10
+  valid macro     0.489   0.907   0.587   0.518    203
+[ep 27]  ce=0.4740  aux=0.0000  secs=6  lr=4.97e-05
+  valid  acc    main=0.6847  patch=nan  fused=0.6847
+  valid  bacc   main=0.5070  patch=nan  fused=0.5070
+  valid  best   fused acc 0.7143 @ep25
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.571   0.985   0.571   0.571      7
+  valid MEL       0.574   0.894   0.700   0.631     61
+  valid NEV       0.910   0.689   0.740   0.816    100
+  valid MISC      0.280   0.949   0.438   0.341     25
+  valid SK        0.200   0.974   0.286   0.235     10
+  valid macro     0.507   0.898   0.547   0.519    203
+[ep 28]  ce=0.4494  aux=0.0000  secs=6  lr=4.97e-05
+  valid  acc    main=0.6700  patch=nan  fused=0.6700
+  valid  bacc   main=0.5550  patch=nan  fused=0.5550
+  valid  best   fused acc 0.7143 @ep25
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.714   0.969   0.455   0.556      7
+  valid MEL       0.770   0.761   0.580   0.662     61
+  valid NEV       0.750   0.816   0.798   0.773    100
+  valid MISC      0.240   0.966   0.500   0.324     25
+  valid SK        0.300   0.990   0.600   0.400     10
+  valid macro     0.555   0.900   0.587   0.543    203
+[ep 29]  ce=0.4705  aux=0.0000  secs=6  lr=4.97e-05
+  valid  acc    main=0.6749  patch=nan  fused=0.6749
+  valid  bacc   main=0.4833  patch=nan  fused=0.4833
+  valid  best   fused acc 0.7143 @ep25
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.286   0.985   0.400   0.333      7
+  valid MEL       0.541   0.901   0.702   0.611     61
+  valid NEV       0.910   0.680   0.734   0.812    100
+  valid MISC      0.280   0.949   0.438   0.341     25
+  valid SK        0.400   0.964   0.364   0.381     10
+  valid macro     0.483   0.896   0.527   0.496    203
+[ep 30]  ce=0.4672  aux=0.0000  secs=6  lr=4.97e-05
+  valid  acc    main=0.6798  patch=nan  fused=0.6798
+  valid  bacc   main=0.4510  patch=nan  fused=0.4510
+  valid  best   fused acc 0.7143 @ep25
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.429   0.990   0.600   0.500      7
+  valid MEL       0.607   0.887   0.698   0.649     61
+  valid NEV       0.920   0.631   0.708   0.800    100
+  valid MISC      0.200   0.961   0.417   0.270     25
+  valid SK        0.100   0.990   0.333   0.154     10
+  valid macro     0.451   0.892   0.551   0.475    203
+[ep 31]  ce=0.4655  aux=0.0000  secs=6  lr=4.96e-05
+  valid  acc    main=0.6798  patch=nan  fused=0.6798
+  valid  bacc   main=0.5431  patch=nan  fused=0.5431
+  valid  best   fused acc 0.7143 @ep25
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.571   0.980   0.500   0.533      7
+  valid MEL       0.754   0.775   0.590   0.662     61
+  valid NEV       0.770   0.816   0.802   0.786    100
+  valid MISC      0.320   0.955   0.500   0.390     25
+  valid SK        0.300   0.990   0.600   0.400     10
+  valid macro     0.543   0.903   0.598   0.554    203
+[ep 32]  ce=0.4230  aux=0.0000  secs=6  lr=4.96e-05
+  valid  acc    main=0.7044  patch=nan  fused=0.7044
+  valid  bacc   main=0.5047  patch=nan  fused=0.5047
+  valid  best   fused acc 0.7143 @ep25
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.571   0.985   0.571   0.571      7
+  valid MEL       0.672   0.873   0.695   0.683     61
+  valid NEV       0.900   0.718   0.756   0.822    100
+  valid MISC      0.280   0.955   0.467   0.350     25
+  valid SK        0.100   0.990   0.333   0.154     10
+  valid macro     0.505   0.904   0.565   0.516    203
+[ep 33]  ce=0.3688  aux=0.0000  secs=6  lr=4.96e-05
+  valid  acc    main=0.6995  patch=nan  fused=0.6995
+  valid  bacc   main=0.4907  patch=nan  fused=0.4907
+  valid  best   fused acc 0.7143 @ep25
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.571   0.990   0.667   0.615      7
+  valid MEL       0.672   0.873   0.695   0.683     61
+  valid NEV       0.910   0.680   0.734   0.812    100
+  valid MISC      0.200   0.966   0.455   0.278     25
+  valid SK        0.100   0.990   0.333   0.154     10
+  valid macro     0.491   0.900   0.577   0.509    203
+[ep 34]  ce=0.4137  aux=0.0000  secs=6  lr=4.96e-05
+  valid  acc    main=0.7094  patch=nan  fused=0.7094
+  valid  bacc   main=0.5834  patch=nan  fused=0.5834
+  valid  best   fused acc 0.7143 @ep25
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.571   0.985   0.571   0.571      7
+  valid MEL       0.656   0.859   0.667   0.661     61
+  valid NEV       0.870   0.767   0.784   0.825    100
+  valid MISC      0.320   0.955   0.500   0.390     25
+  valid SK        0.500   0.979   0.556   0.526     10
+  valid macro     0.583   0.909   0.615   0.595    203
+[ep 35]  ce=0.3893  aux=0.0000  secs=6  lr=4.95e-05
+  valid  acc    main=0.7094  patch=nan  fused=0.7094
+  valid  bacc   main=0.5080  patch=nan  fused=0.5080
+  valid  best   fused acc 0.7143 @ep25
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.571   0.990   0.667   0.615      7
+  valid MEL       0.689   0.866   0.689   0.689     61
+  valid NEV       0.900   0.728   0.763   0.826    100
+  valid MISC      0.280   0.955   0.467   0.350     25
+  valid SK        0.100   0.990   0.333   0.154     10
+  valid macro     0.508   0.906   0.584   0.527    203
+[ep 36]  ce=0.3869  aux=0.0000  secs=6  lr=4.95e-05
+  valid  acc    main=0.7044  patch=nan  fused=0.7044
+  valid  bacc   main=0.5000  patch=nan  fused=0.5000
+  valid  best   fused acc 0.7143 @ep25
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.429   0.990   0.600   0.500      7
+  valid MEL       0.721   0.845   0.667   0.693     61
+  valid NEV       0.870   0.757   0.777   0.821    100
+  valid MISC      0.280   0.949   0.438   0.341     25
+  valid SK        0.200   0.990   0.500   0.286     10
+  valid macro     0.500   0.906   0.596   0.528    203
+[ep 37]  ce=0.3710  aux=0.0000  secs=6  lr=4.95e-05
+  valid  acc    main=0.7094  patch=nan  fused=0.7094
+  valid  bacc   main=0.5427  patch=nan  fused=0.5427
+  valid  best   fused acc 0.7143 @ep25
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.571   0.985   0.571   0.571      7
+  valid MEL       0.672   0.866   0.683   0.678     61
+  valid NEV       0.890   0.748   0.774   0.828    100
+  valid MISC      0.280   0.955   0.467   0.350     25
+  valid SK        0.300   0.984   0.500   0.375     10
+  valid macro     0.543   0.908   0.599   0.560    203
+[ep 38]  ce=0.3620  aux=0.0000  secs=6  lr=4.95e-05
+  valid  acc    main=0.6995  patch=nan  fused=0.6995
+  valid  bacc   main=0.4954  patch=nan  fused=0.4954
+  valid  best   fused acc 0.7143 @ep25
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.429   0.985   0.500   0.462      7
+  valid MEL       0.689   0.852   0.667   0.677     61
+  valid NEV       0.880   0.748   0.772   0.822    100
+  valid MISC      0.280   0.949   0.438   0.341     25
+  valid SK        0.200   0.990   0.500   0.286     10
+  valid macro     0.495   0.905   0.575   0.518    203
+[ep 39]  ce=0.3078  aux=0.0000  secs=6  lr=4.94e-05
+  valid  acc    main=0.6946  patch=nan  fused=0.6946
+  valid  bacc   main=0.4612  patch=nan  fused=0.4612
+  valid  best   fused acc 0.7143 @ep25
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.286   0.990   0.500   0.364      7
+  valid MEL       0.770   0.803   0.627   0.691     61
+  valid NEV       0.830   0.796   0.798   0.814    100
+  valid MISC      0.320   0.944   0.444   0.372     25
+  valid SK        0.100   0.995   0.500   0.167     10
+  valid macro     0.461   0.905   0.574   0.481    203
+[ep 40]  ce=0.3575  aux=0.0000  secs=6  lr=4.94e-05
+  valid  acc    main=0.6946  patch=nan  fused=0.6946
+  valid  bacc   main=0.4934  patch=nan  fused=0.4934
+  valid  best   fused acc 0.7143 @ep25
+  valid class      sens    spec    prec      f1      n
+  valid BCC       0.571   0.985   0.571   0.571      7
+  valid MEL       0.656   0.880   0.702   0.678     61
+  valid NEV       0.900   0.689   0.738   0.811    100
+  valid MISC      0.240   0.955   0.429   0.308     25
+  valid SK        0.100   0.990   0.333   0.154     10
+  valid macro     0.493   0.900   0.555   0.504    203
+[early] stop at ep=40: valid fused acc did not improve for 15 epochs (best 0.7143 @ep25)
+[final] seed=42  epochs_run=40  best_valid_acc=0.7143 @ep25
+  test   acc    main=0.7494  patch=nan  fused=0.7494  (the reported number)
+  test   bacc   main=0.5812  patch=nan  fused=0.5812
+  test  class      sens    spec    prec      f1      n
+  test  BCC       0.500   0.963   0.364   0.421     16
+  test  MEL       0.693   0.912   0.729   0.711    101
+  test  NEV       0.872   0.795   0.841   0.857    219
+  test  MISC      0.525   0.961   0.600   0.560     40
+  test  SK        0.316   0.976   0.400   0.353     19
+  test  macro     0.581   0.921   0.587   0.580    395
