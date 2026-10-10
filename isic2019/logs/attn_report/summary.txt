@@ -1,0 +1,41 @@
+机制证据汇总（审稿意见 3）
+骨干: vit_large_patch16_dinov3.lvd1689m
+权重: /home/ubuntu/dinov3-course/notebooks/08_isic2019/runs/isic2019_abl_r4/best.pt
+图像: 5920 张（ISIC 2019 评分集中有病灶类别者）
+
+A. 池化函数对照（同一权重、同一批图像，BAC9）
+   attention        62.37
+   class_agnostic   61.22
+   uniform          60.65
+   max_pooling      60.76
+
+B. 注意力定位与熵
+   attention_mass_dark      0.2617
+   area_dark                0.3139
+   attention_mass_centre    0.4236
+   area_centre              0.3848
+   attention_entropy        5.6199
+   uniform_entropy          6.3561
+
+C. 类别条件化
+   cos_within_class         0.4990
+   cos_cross_image          0.2959
+   cos_random_dirichlet     0.5024
+   jaccard_topk             0.0698
+   jaccard_random           0.0258
+
+D. 尺度稳定性（320/384/448）
+   cosine                   0.8216
+   spearman                 0.7702
+
+E. patch 级判别性
+   overall                  0.6627
+   on_correct_images        0.7875
+   on_wrong_images          0.1868
+   fused_accuracy           0.7922
+
+F. 注意力熵逐轮（来源: 各训练日志的 att_ent 字段）
+   DINOv3 ViT-L/16 seed42: ep1=6.298  ep2=6.187  ep3=6.069  ep4=5.977  ep5=5.912  ep6=5.837  ep7=5.788  ep8=5.781
+   DINOv3 ViT-L/16 seed43: ep1=6.191  ep2=6.057  ep3=5.870  ep4=5.736  ep5=5.641  ep6=5.580  ep7=5.554  ep8=5.555
+   DINOv2 ViT-L/14: ep1=6.568  ep2=6.468  ep3=6.399  ep4=6.301  ep5=6.260  ep6=6.216  ep7=6.171  ep8=6.161
+   DINOv3 ViT-B/16: ep1=6.221  ep2=6.093  ep3=5.996  ep4=5.897  ep5=5.870  ep6=5.823  ep7=5.797  ep8=5.788

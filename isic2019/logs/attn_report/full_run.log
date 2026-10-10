@@ -1,0 +1,79 @@
+[weights] loaded from /home/ubuntu/.cache/huggingface/hub/models--timm--vit_large_patch16_dinov3.lvd1689m/snapshots/30c1109559f65dea34316b0d4842d35c5771fe11/model.safetensors, missing=0 unexpected=0
+[ckpt] best.pt res=320 missing=0 unexpected=0
+[weights] loaded from /home/ubuntu/.cache/huggingface/hub/models--timm--vit_large_patch16_dinov3.lvd1689m/snapshots/30c1109559f65dea34316b0d4842d35c5771fe11/model.safetensors, missing=0 unexpected=0
+[ckpt] best.pt res=384 missing=0 unexpected=0
+[weights] loaded from /home/ubuntu/.cache/huggingface/hub/models--timm--vit_large_patch16_dinov3.lvd1689m/snapshots/30c1109559f65dea34316b0d4842d35c5771fe11/model.safetensors, missing=0 unexpected=0
+[ckpt] best.pt res=448 missing=0 unexpected=0
+[data] 5920 张有病灶类别（UNK 跳过 1411）
+  ... 200/5920
+  ... 400/5920
+  ... 600/5920
+  ... 800/5920
+  ... 1000/5920
+  ... 1200/5920
+  ... 1400/5920
+  ... 1600/5920
+  ... 1800/5920
+  ... 2000/5920
+  ... 2200/5920
+  ... 2400/5920
+  ... 2600/5920
+  ... 2800/5920
+  ... 3000/5920
+  ... 3200/5920
+  ... 3400/5920
+  ... 3600/5920
+  ... 3800/5920
+  ... 4000/5920
+  ... 4200/5920
+  ... 4400/5920
+  ... 4600/5920
+  ... 4800/5920
+  ... 5000/5920
+  ... 5200/5920
+  ... 5400/5920
+  ... 5600/5920
+  ... 5800/5920
+
+===== 汇总 =====
+{
+ "run": "d3l_main",
+ "backbone": "vit_large_patch16_dinov3.lvd1689m",
+ "checkpoint": "best.pt",
+ "images": 5920,
+ "patches_per_image": 576,
+ "A_pooling_bac9": {
+  "attention": 0.6236517575975972,
+  "class_agnostic": 0.6122407767823379,
+  "uniform": 0.6065485370830361,
+  "max_pooling": 0.6076096517939938
+ },
+ "B_localisation": {
+  "attention_mass_dark": 0.26165407661292067,
+  "area_dark": 0.3139276567522112,
+  "attention_mass_centre": 0.42364567275284076,
+  "area_centre": 0.38484700520833337,
+  "attention_entropy": 5.619923211271699,
+  "uniform_entropy": 6.3561076606958915
+ },
+ "C_class_conditioning": {
+  "cos_within_class": 0.4990082902970911,
+  "cos_cross_image": 0.29592236600738436,
+  "cos_random_dirichlet": 0.502437176264337,
+  "jaccard_topk": 0.06982864063120109,
+  "jaccard_random": 0.025823686553873553
+ },
+ "D_scale_stability": {
+  "cosine": 0.8215888668128566,
+  "spearman": 0.770184967018221
+ },
+ "E_patch_discriminability": {
+  "overall": 0.6627076295045045,
+  "on_correct_images": 0.7875170279554609,
+  "on_wrong_images": 0.18680837850045165,
+  "fused_accuracy": 0.7922297297297297
+ }
+}
+
+输出目录: /home/ubuntu/dapnet/isic2019/logs/attn_report
+  summary.txt / result.json / per_image.csv
