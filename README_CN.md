@@ -25,16 +25,26 @@ English version: [README.md](README.md)
 
 ```
 dapnet/
-├── README.md                      中文说明（本文件）
-├── README_EN.md                   英文说明
-├── Task.txt                       实验任务备注
+├── README.md                      英文说明（主文件）
+├── README_CN.md                   中文说明（本文件）
 ├── isic2019/
 │   ├── isic2019_384_dinov3.py     ISIC 2019 训练/评测脚本（含消融开关，文件头有完整说明）
-│   └── logs/                      各次运行的 train.log
+│   ├── isic2019_392_dinov2.py     同一流程跑 DINOv2 ViT-L/14（patch 14，分辨率取 14 的倍数）
+│   ├── isic2019_384_dinov3_vitb.py 同一流程跑 DINOv3 ViT-B/16（12 层）
+│   ├── attn_probe.py              注意力定位／类别条件化／熵探针（只做推理）
+│   ├── attn_mech.py               池化函数对照、尺度稳定性、Patch 级判别性
+│   ├── attn_report.py             单次运行的机制证据汇总（A–F）
+│   ├── run_attn_probe_full.sh     在两种骨干上批量跑注意力探针
+│   └── logs/                      各次运行的 train.log 与机制分析产物
 │       ├── isic_s42 / s43 / s44   主配置 × 三种子
+│       ├── isic_10seed            主配置的十种子重复
 │       ├── isic_abl_r1 … abl_r4   组件消融（递进四组）
 │       ├── isic_uf0 / uf4 / uf12  解冻层数（0/4/12 层；8 层＝主配置）
-│       └── isic_pl8 / pl17 / pl21 / pl23   辅路取层（8/17/21/23；13 层＝主配置）
+│       ├── isic_pl8 / pl17 / pl21 / pl23   辅路取层（8/17/21/23；13 层＝主配置）
+│       ├── d3l_main / d3l_frozen_main      跨骨干与互补性运行，DINOv3 ViT-L/16
+│       ├── d2l_main / d2l_frozen_main      同上，DINOv2 ViT-L/14
+│       ├── b16_main / b16_frozen_main      同上，DINOv3 ViT-B/16
+│       └── attn_report/           summary.txt 与各次运行的机制分析 JSON、探针日志
 └── derm7pt/
     ├── derm7pt_384_dinov3.py      Derm7pt 泛化实验脚本（同一套流程，只换数据集）
     └── logs/
@@ -117,6 +127,39 @@ python isic2019_384_dinov3.py --data /path/to/isic2019 --patch_layer 21 --tag ru
 python isic2019_384_dinov3.py --data /path/to/isic2019 --patch_layer 23 --tag runs/isic_pl23
 ```
 
+**跨骨干验证与双路互补性**
+
+基线一列＝骨干全冻结、关掉辅路、保留多尺度输入。
+
+```bash
+# DINOv3 ViT-L/16（完整方法＝主配置）
+python isic2019_384_dinov3.py --data /path/to/isic2019 --seed 42 --tag logs/d3l_main
+python isic2019_384_dinov3.py --data /path/to/isic2019 --seed 42 --no_aux --unfreeze_n 0 --tag logs/d3l_frozen_main
+
+# DINOv2 ViT-L/14（patch 14）
+python isic2019_392_dinov2.py --data /path/to/isic2019 --seed 42 --tag logs/d2l_main
+python isic2019_392_dinov2.py --data /path/to/isic2019 --seed 42 --no_aux --unfreeze_n 0 --tag logs/d2l_frozen_main
+
+# DINOv3 ViT-B/16：共 12 层，故辅路取第 6 层、主路融合 1/4/8/11 层、解冻 4 层
+python isic2019_384_dinov3_vitb.py --data /path/to/isic2019 --seed 42 \
+    --model vit_base_patch16_dinov3.lvd1689m --patch_layer 6 \
+    --fusion_layers 1,4,8,11 --unfreeze_n 4 --tag logs/b16_main
+python isic2019_384_dinov3_vitb.py --data /path/to/isic2019 --seed 42 \
+    --model vit_base_patch16_dinov3.lvd1689m --patch_layer 6 \
+    --fusion_layers 1,4,8,11 --unfreeze_n 0 --no_aux --tag logs/b16_frozen_main
+```
+
+**机制分析**（只做推理，不改训练脚本与权重）
+
+```bash
+bash run_attn_probe_full.sh
+# 或单次运行并显式指定权重：
+python attn_probe.py  --run d3l_main --ckpt /path/to/best.pt --per_class 0
+python attn_mech.py   --run d3l_main --ckpt /path/to/best.pt
+python attn_report.py --run d3l_main --ckpt /path/to/best.pt
+# 产物：logs/attn_report/summary.txt 与 logs/<run>/attn_probe.json、attn_mech.json
+```
+
 **Derm7pt（十个种子）**
 
 ```bash
@@ -170,6 +213,47 @@ python derm7pt_384_dinov3.py --data /path/to/derm7pt --seed 42 --tag runs/d7p_s4
 
 同口径对比：Kawahara 等仅用皮肤镜 71.9%；SkinM2Former 单模态 71.75 ± 0.16%；SkinM2Former 三模态 77.85 ± 0.09%；DermFormer（使用临床图像与元数据）77.9%。
 
+### 6.3 跨骨干验证（seed 42，峰值 BAC9）
+
+| 骨干 | 完整 DAPNet | 冻结基线 | 增益 |
+|---|---|---|---|
+| DINOv3 ViT-L/16 | **62.07** | 47.28 | **+14.79** |
+| DINOv2 ViT-L/14 | **61.78** | 44.98 | **+16.80** |
+| DINOv3 ViT-B/16 | **61.84** | 45.76 | **+16.08** |
+
+冻结基线＝骨干全冻结且只留主路、多尺度输入仍保留，因此两者之差来自双路监督与解冻这一组设定，而不是表征本身。完整方法在三种骨干上落在一个很窄的区间内，而冻结基线的跨度有 2.3 个百分点，说明基线的水位由预训练权重决定，方法把三种骨干拉到同一水平。
+
+### 6.4 辅路的池化函数对照
+
+同一份权重、同一批 5920 张评分集图像（含病灶类别者），只替换池化函数：
+
+| 池化方式 | 说明 | BAC9 (%) |
+|---|---|---|
+| 按类别 softmax 注意力 | 每个类别内部归一化 | **62.37** |
+| 类别无关注意力 | 在八个类上取平均 | 61.22 |
+| 最大池化 | 每类 Patch logit 取最大 | 60.76 |
+| 平均池化 | 所有 Patch 等权 | 60.65 |
+
+### 6.5 双路互补性（seed 42）
+
+主路、辅路与两者融合分别报告：
+
+| 骨干 | 主路 | 辅路 | 融合 | 相对主路 | 相对辅路 |
+|---|---|---|---|---|---|
+| DINOv3 ViT-L/16 | 58.80 | 60.86 | **61.99** | **+3.19** | **+1.13** |
+| DINOv2 ViT-L/14 | 57.83 | 58.46 | **61.78** | **+3.95** | **+3.32** |
+| DINOv3 ViT-B/16 | 59.79 | 58.46 | **61.84** | **+2.05** | **+3.38** |
+
+同一行的三个数取自同一轮，即融合取到峰值的那一轮。三种骨干上融合都优于单路；主路与辅路的相对高低并不固定。
+
+### 6.6 机制分析（DINOv3 ViT-L/16，5920 张图像，每张 576 个 Patch）
+
+- **注意力熵**在训练中单调下降，且三种骨干的末轮熵都低于平均池化基线（末轮／平均池化）：5.781／6.356（DINOv3 ViT-L/16）、6.161／6.664（DINOv2 ViT-L/14）、5.788／6.356（DINOv3 ViT-B/16），说明池化权重是学出来的选择性而非等权平均。
+- **尺度稳定性**：同一张图在 320/384/448px 下的注意力图，余弦相似度 0.82、Spearman 秩相关 0.77。
+- **Patch 级判别性**：Patch 自身预测与图像标签一致的比例，整体 0.66，在融合判对的图上 0.79，在融合判错的图上 0.19。
+- **定位**：注意力落在 Otsu 暗区的质量为 0.2617，该区面积占比 0.3139；落在中心圆盘的质量为 0.4236，该区面积占比 0.3848。
+- **类别条件化**：同图跨类余弦 0.4990，跨图同类余弦 0.4077，独立 Dirichlet 基线 0.5024；每类 top-k Jaccard 0.0698，随机基线 0.0258。
+
 ---
 
 ## 7. 日志说明
@@ -182,5 +266,7 @@ python derm7pt_384_dinov3.py --data /path/to/derm7pt --seed 42 --tag runs/d7p_s4
 ## 8. 备注
 
 - ISIC 侧每轮都在评分集上评估并取峰值，因此 61.65% 属于**乐观（选定）口径**；Derm7pt 侧严格按验证集选型、测试集最后评一次。
+- 6.1–6.4 的汇总表每列取各自峰值轮，而 6.5 的互补性表三个数都取自**融合峰值那一轮**，这样两路是在同一轮上比较，而不是各自取最好的一轮。
+- 6.6 的机制分析只用评分集中含病灶类别的 5920 张图像，且全程只做推理，不改动权重与训练脚本。
 - 全程不使用测试集监控，不引入外部数据或患者元数据。
 - 解冻 ≠ 微调：这里只解冻骨干末段参数，未更换预训练方式。
