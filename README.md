@@ -271,3 +271,9 @@ All three values of a row are read from the same epoch, the one at which the fus
 - The mechanism analysis of Section 6.6 uses the 5920 scoring-set images that carry a lesion class and runs inference only; no checkpoint or training script is modified.
 - No test-set monitoring is used, and no external data or patient metadata is introduced.
 - Unfreezing is not fine-tuning: only the trailing backbone parameters become trainable, and the pretraining recipe is unchanged.
+
+
+
+## Author
+
+QiangWen Gao：The author of the book "[DINOv3: Visual Self-Supervised Learning — From Principles and Training to Deployment](https://www.tup.tsinghua.edu.cn/booksCenter/book_11572701.html)"

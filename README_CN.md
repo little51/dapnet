@@ -270,3 +270,11 @@ python derm7pt_384_dinov3.py --data /path/to/derm7pt --seed 42 --tag runs/d7p_s4
 - 6.6 的机制分析只用评分集中含病灶类别的 5920 张图像，且全程只做推理，不改动权重与训练脚本。
 - 全程不使用测试集监控，不引入外部数据或患者元数据。
 - 解冻 ≠ 微调：这里只解冻骨干末段参数，未更换预训练方式。
+
+
+
+## 论文作者
+
+高强文，著有《[视觉自监督模型DINOv3：原理、训练到部署](https://www.tup.tsinghua.edu.cn/booksCenter/book_11572701.html)》
+
+![](https://gitclone.com/download1/aliendao/dinov3.jpg)
